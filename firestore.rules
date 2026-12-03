@@ -1,0 +1,138 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions for secure authentication and authorization
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function hasRole(role) {
+      return isAuthenticated() && (
+        request.auth.token.role == role ||
+        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) && getUserData().role == role)
+      );
+    }
+
+    function isManagementAdmin() {
+      return hasRole('SUPER ADMIN') || hasRole('SOCIETY ADMIN');
+    }
+
+    function isSecurityStaff() {
+      return isManagementAdmin() || hasRole('SECURITY ADMIN');
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    // 1. Users Collection
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated() && (request.auth.uid == userId || isManagementAdmin());
+    }
+
+    // 2. Buildings Collection
+    match /buildings/{buildingId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated() && isManagementAdmin() && isValidId(buildingId);
+    }
+
+    // 3. Flats Collection
+    match /flats/{flatId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated() && (isManagementAdmin() || isValidId(flatId));
+    }
+
+    // 4. Complaints Collection
+    match /complaints/{complaintId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && isValidId(complaintId) &&
+        incoming().title is string && incoming().title.size() <= 200 &&
+        incoming().description is string && incoming().description.size() <= 1000 &&
+        incoming().flatNumber is string && incoming().flatNumber.size() <= 20 &&
+        incoming().status in ['OPEN', 'IN_PROGRESS', 'RESOLVED', 'CLOSED'];
+      allow update: if isAuthenticated() && isValidId(complaintId);
+      allow delete: if isAuthenticated() && (isManagementAdmin() || isValidId(complaintId));
+    }
+
+    // 5. Visitors Collection
+    match /visitors/{visitorId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && isValidId(visitorId) &&
+        incoming().visitorName is string && incoming().visitorName.size() <= 100 &&
+        incoming().flatNumber is string && incoming().flatNumber.size() <= 20 &&
+        incoming().status in ['EXPECTED', 'APPROVED', 'CHECKED_IN', 'CHECKED_OUT', 'DENIED'];
+      allow update: if isAuthenticated() && isValidId(visitorId);
+      allow delete: if isAuthenticated() && (isSecurityStaff() || isValidId(visitorId));
+    }
+
+    // 6. Security Alerts Collection
+    match /securityAlerts/{alertId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isAuthenticated() && isValidId(alertId);
+      allow delete: if isAuthenticated() && isSecurityStaff() && isValidId(alertId);
+    }
+
+    // 7. Payment Invoices Collection
+    match /invoices/{invoiceId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isAuthenticated() && (isManagementAdmin() || isValidId(invoiceId));
+      allow delete: if isAuthenticated() && isManagementAdmin() && isValidId(invoiceId);
+    }
+
+    // 8. Amenity Bookings Collection
+    match /amenityBookings/{bookingId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && isValidId(bookingId) &&
+        incoming().residentName is string && incoming().residentName.size() <= 100 &&
+        incoming().amountPaid is number && incoming().amountPaid >= 0;
+      allow update: if isAuthenticated() && isValidId(bookingId);
+      allow delete: if isAuthenticated() && (isManagementAdmin() || isValidId(bookingId));
+    }
+
+    // 9. IoT Devices Collection
+    match /iotDevices/{deviceId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated() && isValidId(deviceId);
+    }
+
+    // 10. ESP32 Sensor Telemetry & Real-Time Ingestion
+    match /esp32Readings/{readingId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated();
+    }
+
+    // 11. ESP32 Devices & Hardware Configuration
+    match /esp32Devices/{deviceId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated();
+    }
+
+    // 12. ESP32 Monthly Power Consumption History
+    match /esp32MonthlyPower/{recordId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated();
+    }
+
+    // 13. Remote Cameras Collection
+    match /remoteCameras/{cameraId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated() && isSecurityStaff();
+    }
+
+    // 14. Security Gallery Collection (Face Captures, Gate Snapshots, AI Verifications)
+    match /securityGallery/{galleryId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated() && isSecurityStaff();
+    }
+  }
+}

@@ -1,0 +1,280 @@
+{
+  "entities": {
+    "Building": {
+      "title": "Building",
+      "description": "Residential building or tower within the community",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "maxLength": 100 },
+        "code": { "type": "string", "maxLength": 10 },
+        "floors": { "type": "number" },
+        "totalFlats": { "type": "number" },
+        "occupiedFlats": { "type": "number" },
+        "waterConsumptionToday": { "type": "number" },
+        "electricityConsumptionToday": { "type": "number" },
+        "solarGeneratedToday": { "type": "number" }
+      },
+      "required": ["id", "name", "code", "floors", "totalFlats", "occupiedFlats"]
+    },
+    "Flat": {
+      "title": "Flat",
+      "description": "Residential apartment unit with occupancy and telemetry data",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "buildingId": { "type": "string", "maxLength": 64 },
+        "flatNumber": { "type": "string", "maxLength": 20 },
+        "floor": { "type": "number" },
+        "ownerName": { "type": "string", "maxLength": 100 },
+        "residentName": { "type": "string", "maxLength": 100 },
+        "residentType": { "type": "string", "enum": ["OWNER", "TENANT"] },
+        "occupantsCount": { "type": "number" },
+        "contactNumber": { "type": "string", "maxLength": 25 },
+        "waterUsageToday": { "type": "number" },
+        "powerUsageToday": { "type": "number" },
+        "outstandingDues": { "type": "number" },
+        "maintenanceStatus": { "type": "string", "enum": ["PAID", "DUE", "OVERDUE"] }
+      },
+      "required": ["id", "buildingId", "flatNumber", "floor", "ownerName", "residentName", "residentType"]
+    },
+    "Complaint": {
+      "title": "Complaint",
+      "description": "Resident service and maintenance ticket",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "flatNumber": { "type": "string", "maxLength": 20 },
+        "residentName": { "type": "string", "maxLength": 100 },
+        "category": { "type": "string", "enum": ["PLUMBING", "ELECTRICAL", "SECURITY", "ELEVATOR", "CLEANLINESS", "NOISE", "OTHER"] },
+        "title": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "priority": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH", "URGENT"] },
+        "status": { "type": "string", "enum": ["OPEN", "IN_PROGRESS", "RESOLVED", "CLOSED"] },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "assignedStaff": { "type": "string", "maxLength": 100 }
+      },
+      "required": ["id", "flatNumber", "residentName", "category", "title", "description", "priority", "status", "createdAt"]
+    },
+    "VisitorLog": {
+      "title": "VisitorLog",
+      "description": "Visitor entry/exit record and access gate pass",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "visitorName": { "type": "string", "maxLength": 100 },
+        "visitorPhone": { "type": "string", "maxLength": 25 },
+        "visitorType": { "type": "string", "enum": ["GUEST", "DELIVERY", "SERVICE", "CAB", "UNAUTHORIZED"] },
+        "flatNumber": { "type": "string", "maxLength": 20 },
+        "hostResidentName": { "type": "string", "maxLength": 100 },
+        "entryTime": { "type": "string", "maxLength": 64 },
+        "exitTime": { "type": "string", "maxLength": 64 },
+        "passCode": { "type": "string", "maxLength": 20 },
+        "status": { "type": "string", "enum": ["EXPECTED", "APPROVED", "CHECKED_IN", "CHECKED_OUT", "DENIED"] },
+        "vehicleNumber": { "type": "string", "maxLength": 30 },
+        "faceMatchScore": { "type": "number" },
+        "photoUrl": { "type": "string", "maxLength": 500 }
+      },
+      "required": ["id", "visitorName", "visitorPhone", "visitorType", "flatNumber", "hostResidentName", "entryTime", "passCode", "status"]
+    },
+    "SecurityAlert": {
+      "title": "SecurityAlert",
+      "description": "Security alarms and anomaly detection logs",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "title": { "type": "string", "maxLength": 150 },
+        "severity": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"] },
+        "type": { "type": "string", "enum": ["UNAUTHORIZED_ENTRY", "SUSPICIOUS_MOTION", "LEAK_ALERT", "POWER_SURGE", "DEVICE_OFFLINE", "EMERGENCY_BUTTON", "SYSTEM_INSPECTION"] },
+        "location": { "type": "string", "maxLength": 100 },
+        "timestamp": { "type": "string", "maxLength": 64 },
+        "resolved": { "type": "boolean" },
+        "resolvedBy": { "type": "string", "maxLength": 100 },
+        "details": { "type": "string", "maxLength": 500 }
+      },
+      "required": ["id", "title", "severity", "type", "location", "timestamp", "resolved", "details"]
+    },
+    "PaymentInvoice": {
+      "title": "PaymentInvoice",
+      "description": "Maintenance and utility payment invoice",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "invoiceNumber": { "type": "string", "maxLength": 40 },
+        "flatNumber": { "type": "string", "maxLength": 20 },
+        "residentName": { "type": "string", "maxLength": 100 },
+        "title": { "type": "string", "maxLength": 150 },
+        "amount": { "type": "number" },
+        "dueDate": { "type": "string", "maxLength": 30 },
+        "status": { "type": "string", "enum": ["PAID", "UNPAID", "OVERDUE"] },
+        "paymentDate": { "type": "string", "maxLength": 30 },
+        "paymentMethod": { "type": "string", "enum": ["UPI", "CREDIT_CARD", "NET_BANKING", "AUTO_DEBIT"] }
+      },
+      "required": ["id", "invoiceNumber", "flatNumber", "residentName", "title", "amount", "dueDate", "status"]
+    },
+    "AmenityBooking": {
+      "title": "AmenityBooking",
+      "description": "Community amenity reservation",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "amenityName": { "type": "string", "enum": ["CLUBHOUSE", "TENNIS_COURT", "SWIMMING_POOL", "COMMUNITY_HALL", "BBQ_ZONE"] },
+        "flatNumber": { "type": "string", "maxLength": 20 },
+        "residentName": { "type": "string", "maxLength": 100 },
+        "date": { "type": "string", "maxLength": 30 },
+        "timeSlot": { "type": "string", "maxLength": 50 },
+        "status": { "type": "string", "enum": ["CONFIRMED", "PENDING", "CANCELLED"] },
+        "amountPaid": { "type": "number" }
+      },
+      "required": ["id", "amenityName", "flatNumber", "residentName", "date", "timeSlot", "status", "amountPaid"]
+    },
+    "IoTDevice": {
+      "title": "IoTDevice",
+      "description": "Edge controller device telemetry sensor",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "maxLength": 100 },
+        "type": { "type": "string", "enum": ["WATER_FLOW", "WATER_LEVEL", "CURRENT", "VOLTAGE", "CAMERA", "SERVO_GATE", "ENVIRONMENTAL", "SOLAR_INVERTER"] },
+        "locationDescription": { "type": "string", "maxLength": 150 },
+        "controller": { "type": "string", "maxLength": 60 },
+        "status": { "type": "string", "enum": ["ONLINE", "WARNING", "OFFLINE"] },
+        "ipAddress": { "type": "string", "maxLength": 45 },
+        "firmwareVersion": { "type": "string", "maxLength": 30 },
+        "lastTelemetryTime": { "type": "string", "maxLength": 64 },
+        "batteryLevel": { "type": "number" }
+      },
+      "required": ["id", "name", "type", "locationDescription", "controller", "status", "ipAddress", "firmwareVersion", "lastTelemetryTime"]
+    },
+    "RemoteCamera": {
+      "title": "RemoteCamera",
+      "description": "Multi-device remote camera broadcaster session and signaling entity",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "maxLength": 100 },
+        "location": { "type": "string", "maxLength": 100 },
+        "assignedTower": { "type": "string", "enum": ["TOWER_A", "TOWER_B", "TOWER_C", "CLUBHOUSE", "GATE"] },
+        "streamType": { "type": "string", "enum": ["LOCAL", "REMOTE_WEBRTC", "SNAPSHOT_FEED", "DEMO_RTSP"] },
+        "status": { "type": "string", "enum": ["ONLINE", "OFFLINE", "CONNECTING", "WAITING_DEVICE"] },
+        "peerSessionId": { "type": "string", "maxLength": 100 },
+        "latestFrame": { "type": "string", "maxLength": 500000 },
+        "streamUrl": { "type": "string", "maxLength": 500 },
+        "lastActive": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "name", "location", "assignedTower", "streamType", "status"]
+    },
+    "SecurityGallery": {
+      "title": "SecurityGallery",
+      "description": "Captured face verification, gate entries, snapshot logs, and security camera media",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "imageSrc": { "type": "string", "maxLength": 1000000 },
+        "timestamp": { "type": "string", "maxLength": 64 },
+        "matchResult": { "type": "string", "enum": ["VERIFIED", "DENIED", "MANUAL_CAPTURE", "MOTION_TRIGGER"] },
+        "visitorName": { "type": "string", "maxLength": 100 },
+        "flatNumber": { "type": "string", "maxLength": 20 },
+        "sourceCamera": { "type": "string", "maxLength": 100 },
+        "sourceTower": { "type": "string", "maxLength": 50 },
+        "confidenceScore": { "type": "number" },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "imageSrc", "timestamp", "matchResult"]
+    },
+    "ESP32SensorReading": {
+      "title": "ESP32SensorReading",
+      "description": "Real-time multi-sensor telemetry readings captured from physical ESP32 microcontrollers",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "deviceId": { "type": "string", "maxLength": 64 },
+        "timestamp": { "type": "string", "maxLength": 64 },
+        "voltage": { "type": "number" },
+        "current": { "type": "number" },
+        "power": { "type": "number" },
+        "energy": { "type": "number" },
+        "flowRate": { "type": "number" },
+        "totalWater": { "type": "number" },
+        "pressure": { "type": "number" },
+        "fireDetected": { "type": "boolean" },
+        "distanceCm": { "type": "number" },
+        "waterLevel": { "type": "number" },
+        "waterStoragePercentage": { "type": "number" },
+        "turbidityRaw": { "type": "number" },
+        "turbidityVoltage": { "type": "number" },
+        "turbidityNTU": { "type": "number" },
+        "waterQualityText": { "type": "string", "maxLength": 30 },
+        "source": { "type": "string", "maxLength": 30 }
+      },
+      "required": ["id", "deviceId", "timestamp"]
+    },
+    "ESP32Device": {
+      "title": "ESP32Device",
+      "description": "Registered ESP32 hardware device status and tank geometry configurations",
+      "type": "object",
+      "properties": {
+        "deviceId": { "type": "string", "maxLength": 64 },
+        "userId": { "type": "string", "maxLength": 64 },
+        "userName": { "type": "string", "maxLength": 100 },
+        "deviceName": { "type": "string", "maxLength": 100 },
+        "location": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "enum": ["ONLINE", "OFFLINE"] },
+        "lastSeen": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "ipAddress": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["deviceId", "deviceName", "status"]
+    }
+  },
+  "firestore": {
+    "/buildings/{buildingId}": {
+      "schema": { "$ref": "#/entities/Building" },
+      "description": "Collection of buildings/towers in the community"
+    },
+    "/flats/{flatId}": {
+      "schema": { "$ref": "#/entities/Flat" },
+      "description": "Collection of individual residential flats"
+    },
+    "/complaints/{complaintId}": {
+      "schema": { "$ref": "#/entities/Complaint" },
+      "description": "Collection of maintenance service requests"
+    },
+    "/visitors/{visitorId}": {
+      "schema": { "$ref": "#/entities/VisitorLog" },
+      "description": "Collection of visitor passes and gate logs"
+    },
+    "/securityAlerts/{alertId}": {
+      "schema": { "$ref": "#/entities/SecurityAlert" },
+      "description": "Collection of security and system anomaly alerts"
+    },
+    "/invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/PaymentInvoice" },
+      "description": "Collection of maintenance billing invoices"
+    },
+    "/amenityBookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/AmenityBooking" },
+      "description": "Collection of club, court, and pool bookings"
+    },
+    "/iotDevices/{deviceId}": {
+      "schema": { "$ref": "#/entities/IoTDevice" },
+      "description": "Collection of connected IoT edge controllers"
+    },
+    "/esp32Readings/{readingId}": {
+      "schema": { "$ref": "#/entities/ESP32SensorReading" },
+      "description": "Real-time telemetry records streamed from ESP32 nodes"
+    },
+    "/esp32Devices/{deviceId}": {
+      "schema": { "$ref": "#/entities/ESP32Device" },
+      "description": "Hardware device registry and status records"
+    },
+    "/remoteCameras/{cameraId}": {
+      "schema": { "$ref": "#/entities/RemoteCamera" },
+      "description": "Collection of real-time multi-device remote camera streams"
+    },
+    "/securityGallery/{galleryId}": {
+      "schema": { "$ref": "#/entities/SecurityGallery" },
+      "description": "Collection of saved security captures, face verification pictures, and surveillance snapshots"
+    }
+  }
+}

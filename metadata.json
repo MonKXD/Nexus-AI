@@ -1,0 +1,6 @@
+{
+  "name": "NexusOS Smart Community",
+  "description": "Nexus AI Smart Community Operating System with 3D Digital Twin, ESP32 Real-Time Multi-Sensor Telemetry (PZEM, Flow, Pressure, Fire, Storage, Turbidity), AI Security, and Role-Based Dashboards.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

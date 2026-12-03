@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NexusOS Smart Community</title>
+    <meta name="description" content="Nexus AI Smart Community Operating System with 3D Digital Twin, ESP32 Real-Time Multi-Sensor Telemetry (PZEM, Flow, Pressure, Fire, Storage, Turbidity), AI Security, and Role-Based Dashboards." />
+    <meta property="og:title" content="NexusOS Smart Community" />
+    <meta property="og:description" content="Nexus AI Smart Community Operating System with 3D Digital Twin, ESP32 Real-Time Multi-Sensor Telemetry (PZEM, Flow, Pressure, Fire, Storage, Turbidity), AI Security, and Role-Based Dashboards." />
+    <script>
+      (function() {
+        window.addEventListener('error', function(e) {
+          if (e && e.message && (e.message.includes('Illegal constructor') || e.message.includes('vite-error-overlay'))) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+          }
+        }, true);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
