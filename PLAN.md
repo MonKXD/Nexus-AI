@@ -1,7 +1,44 @@
 # PLAN.md — Nexus AI on Android, iPhone, Windows, macOS and Browser
 
-STATUS: **DRAFT — waiting for owner approval. No app code has been changed.**
+STATUS: **DRAFT v2 — owner answers recorded (section 0). Waiting for final go. No app code has been changed.**
 Everything below is a proposal. Per Rule 2, nothing marked "NEEDS APPROVAL" is done until approved.
+
+---------------------------------------------------------------------------
+
+## 0. Owner decisions (from the MCQ round)
+
+| Q | Decision |
+|---|---|
+| 1 Laptop | Both Windows and macOS -> Electron installers for both (built via GitHub Actions). |
+| 2 Apple | No Mac -> **iOS postponed** (Phase 5 stays last; revisit when a Mac / cloud Mac + Apple account exists). |
+| 3, 22 Android | APK shared directly, **debug-signed** (testing only; not for Play Store). |
+| 4 Test phones | Android 13+ and Android 12 or older. No iPhone for now. |
+| 5 Backend host | Owner: "you choose". **My recommendation: Google Cloud Run** (same place AI Studio runs it, keeps Express/SSE as-is, secrets in Secret Manager). Needs a billing account - to confirm. |
+| 6 Firebase | Keep two projects: Auth/Firestore (`triple-droplet-46shk`) and a separate sensor project (`test123-b1f7d`). |
+| 7 Login | Yes: propose cloud accounts (Firebase Auth) for sync **and keep the 1-click demo accounts**. Each change still needs approval. |
+| 8 AI keys | **Gemini only**, as backend secret. OpenAI path stays in code but unused/unlisted unless you say otherwise (to confirm). |
+| 11 Firmware | Owner: "choose what is best". **My recommendation:** Arduino IDE (most common, easiest to flash); ESP32 writes readings to Firebase RTDB (works from anywhere and offline-tolerant for the apps) AND serves a small local `/readings` JSON endpoint for Local mode. No firmware is written until the hardware is confirmed. |
+| 13 Stale limit | Decide with firmware. Placeholder: 15 s. |
+| 14 Fonts | Show a side-by-side comparison first, then decide. |
+| 15 Images | Bundle copies of Unsplash/avatar images into the app (same look, works offline). |
+| 16 Small screens | Keep the original mobile layout exactly. |
+| 17 Print | Mobile only: replace `window.print()` with Save PDF / Share. Desktop/browser unchanged. |
+| 18 Notifications | Real push for **fire alarms and urgent alerts** (Android FCM, desktop OS notifications; iOS later). |
+| 19 Fake labels | Make the sync badge show the **real** online/offline state; add small **DEMO** tags to simulated items (voice, face/ANPR, "98.4% / 6/6 online"). |
+| 20 Leftovers | Move `patch_*.js`, `test_*.js`, `bun.lock`, `metadata.json` to `/tools` (nothing deleted). |
+| 23 Mode selector | Show a **mock-up of both placements** first (Readings header strip vs Settings panel). |
+| 24 Next | Update this plan, then wait for the owner's go. |
+
+### Still open (will ask again)
+- **Q9 ESP32 board, Q10 fire sensor, Q12 local HTTP endpoint**: owner does not know yet; ask again later. Phase 6 (firmware) is blocked until then.
+- **Q21 Offline feature list** was skipped. My proposed list (not yet approved): sign-in with a previously used account; resident dashboard and invoices; complaints / visitor passes / bookings queued and synced later; 3D Digital Twin and last-known sensor values marked stale.
+- Billing account for Cloud Run / Firebase Blaze plan (needed for Q5, push notifications and Cloud Functions).
+- Whether to keep OpenAI code or remove it (removing = change; needs approval).
+
+### Next actions after your go (nothing started yet)
+1. Move leftover files to `/tools`; run baseline `npm run lint` + `npm run build`; commit.
+2. Produce the font comparison images and the mode-selector mock-ups for you to pick from.
+3. Phase 1: API base URL + hosted backend plan, then Phase 2 Android debug APK.
 
 ---------------------------------------------------------------------------
 
