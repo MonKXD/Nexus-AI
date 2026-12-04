@@ -8,6 +8,27 @@ Legend: ✅ tested by me · ⬜ please test on your phone · ❌ known not worki
 - ✅ Production server starts with `PORT`, `/api/health` works, CORS answers `https://localhost` and refuses unknown origins.
 - ✅ APK builds, package `com.nexusai.smartcommunity`, name "Nexus AI", permissions: internet, network state, camera, microphone; app files are inside the APK; no server code or API keys inside.
 
+## Laptop phase — what I tested (Linux sandbox)
+- ✅ Electron desktop shell started under a virtual screen and loaded the real app: login works, session survives restart, 3D Digital Twin renders (WebGL), no JavaScript errors.
+- ✅ Screens compared with the original at 1440×900: landing, Super Admin dashboard and Smart Water differ by only 0.05–0.2 % of pixels (live clocks/counters). 3D Twin shows the same scene.
+- ✅ Packaged app (asar 4.4 MB, no stray libraries) launched from the packaged folder.
+- ✅ Browser (PWA): service worker active, manifest valid, page reopens with the network off, `/api` not cached.
+- ⬜ Windows `.exe` and macOS `.dmg` are built by GitHub Actions — see the run result in the final report; I could not run them on real Windows/Mac.
+
+### Please test on your laptop
+1. Download the installer (README.md → "Install the desktop app"), install, open.
+2. Enter as System, visit every tab; open 3D Digital Twin (as Priya or Facility Manager).
+3. AI Gate & Security → allow camera → check preview. (macOS: allow camera when macOS asks.)
+4. Export PDF (Executive Analytics) → a "save" is expected; CSV export needs the backend.
+5. Close and reopen: you stay signed in. Disconnect Wi-Fi and reopen: it still opens.
+6. Tell me Windows/macOS version and anything that looks different from AI Studio.
+
+### Desktop limits
+- ❌ "Sign in with Google" popup — same limitation as Android (needs a separate approved fix).
+- ❌ Local ESP32 over http:// from the desktop app — Phase 6 (will use the app's own networking).
+- ⚠ Installers are **unsigned**: Windows SmartScreen and macOS Gatekeeper will warn (steps in README). Signing needs a Windows certificate / Apple Developer account.
+- ⚠ Desktop and PDF/CSV: files download normally (no Share sheet needed).
+
 ## NOT tested (no phone/emulator here)
 - ⬜ Installing and opening the APK. ⬜ Every screen on a real phone (3D Digital Twin speed!).
 - ⬜ Camera / microphone permission prompt and face sign-in / AI Security webcam.

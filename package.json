@@ -1,7 +1,7 @@
 {
   "name": "react-example",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",
@@ -10,9 +10,12 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.cjs",
     "lint": "tsc --noEmit",
-    "build:app": "vite build --outDir dist-app --emptyOutDir",
+    "build:app": "vite build --mode app --outDir dist-app --emptyOutDir",
     "android:sync": "npm run build:app && cap sync android",
-    "android:apk": "npm run android:sync && cd android && ./gradlew assembleDebug"
+    "android:apk": "npm run android:sync && cd android && ./gradlew assembleDebug",
+    "desktop:dev": "npm run build:app && electron desktop/main.cjs",
+    "desktop:dist:win": "npm run build:app && electron-builder --config desktop/electron-builder.yml --win --publish never",
+    "desktop:dist:mac": "npm run build:app && electron-builder --config desktop/electron-builder.yml --mac --publish never"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.3",
@@ -45,10 +48,16 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "autoprefixer": "^10.4.21",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
     "esbuild": "^0.25.0",
     "tailwindcss": "^4.1.14",
     "tsx": "^4.21.0",
     "typescript": "~5.8.2",
-    "vite": "^6.2.3"
-  }
+    "vite": "^6.2.3",
+    "vite-plugin-pwa": "^2.0.0"
+  },
+  "main": "desktop/main.cjs",
+  "description": "Nexus AI Smart Community",
+  "author": "Nexus AI"
 }

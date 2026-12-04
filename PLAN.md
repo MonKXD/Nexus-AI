@@ -1,6 +1,6 @@
 # PLAN.md — Nexus AI on Android, iPhone, Windows, macOS and Browser
 
-STATUS: **Phase 1 (API address + backend files) and Phase 2 (Android debug APK) built — awaiting phone test. See README.md / TESTING.md.**
+STATUS: **Phase 1 (API address + backend files), Phase 2 (Android debug APK) and Phase 4 (laptop: Electron + PWA) built — awaiting your device tests. See README.md / TESTING.md.**
 Everything below is a proposal. Per Rule 2, nothing marked "NEEDS APPROVAL" is done until approved.
 
 ---------------------------------------------------------------------------

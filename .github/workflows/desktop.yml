@@ -1,0 +1,49 @@
+name: Desktop installers (Windows + macOS)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths:
+      - 'desktop/**'
+      - 'src/**'
+      - 'resources/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'vite.config.ts'
+      - '.github/workflows/desktop.yml'
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            script: desktop:dist:win
+            artifact: nexus-ai-windows
+            files: release-desktop/*.exe
+          - os: macos-latest
+            script: desktop:dist:mac
+            artifact: nexus-ai-macos
+            files: release-desktop/*.dmg
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - name: Build installer
+        run: npm run ${{ matrix.script }}
+        env:
+          # Address of your hosted backend (repo Settings -> Variables -> VITE_API_BASE_URL). Not a secret.
+          VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false' # unsigned build (no Apple developer account yet)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: ${{ matrix.files }}
+          if-no-files-found: error

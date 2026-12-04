@@ -495,6 +495,7 @@ async function startServer() {
     'https://localhost',
     'http://localhost',
     'capacitor://localhost',
+    'app://nexus', // desktop app (Electron)
     ...(process.env.CORS_ORIGINS || '').split(',').map((o) => o.trim()).filter(Boolean),
   ]);
   app.use('/api', (req, res, next) => {

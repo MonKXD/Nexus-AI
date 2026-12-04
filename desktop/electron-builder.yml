@@ -1,0 +1,40 @@
+# Builds the Windows installer (.exe) and macOS disk image (.dmg). Run through GitHub Actions
+# (see .github/workflows/desktop.yml) because each needs its own operating system.
+appId: com.nexusai.smartcommunity
+productName: Nexus AI
+copyright: Nexus AI
+directories:
+  output: release-desktop
+  buildResources: resources
+# Only the shell + the built web app go in; all app libraries are already inside dist-app.
+files:
+  - desktop/main.cjs
+  - resources/icon.png
+  - dist-app/**
+  - package.json
+  - "!**/node_modules/**"
+asar: true
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: resources/icon.png
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  artifactName: Nexus-AI-Setup-${version}-win-x64.${ext}
+mac:
+  target:
+    - target: dmg
+      arch: [x64, arm64]
+  category: public.app-category.productivity
+  icon: resources/icon.png
+  hardenedRuntime: false
+  gatekeeperAssess: false
+  identity: null            # unsigned (no Apple developer account yet)
+  extendInfo:
+    NSCameraUsageDescription: Nexus AI uses the camera for face sign-in, AI Security and remote cameras.
+    NSMicrophoneUsageDescription: Nexus AI may use the microphone for camera streams.
+dmg:
+  artifactName: Nexus-AI-${version}-mac-${arch}.${ext}
