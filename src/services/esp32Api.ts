@@ -1,3 +1,4 @@
+import { apiUrl } from '../platform/apiBase';
 import { ESP32Device, ESP32SensorReading, ESP32MonthlyPowerSummary } from '../types';
 
 export interface ESP32LatestResponse {
@@ -22,7 +23,7 @@ export async function fetchLatestEsp32Reading(
   deviceId: string = 'ESP32-HARSH-001'
 ): Promise<ESP32LatestResponse | null> {
   try {
-    const res = await fetch(`/api/esp32/latest/${deviceId}`);
+    const res = await fetch(apiUrl(`/api/esp32/latest/${deviceId}`));
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return await res.json();
   } catch (err) {
@@ -36,7 +37,7 @@ export async function fetchEsp32History(
   limit: number = 100
 ): Promise<ESP32HistoryResponse | null> {
   try {
-    const res = await fetch(`/api/esp32/history/${deviceId}?limit=${limit}`);
+    const res = await fetch(apiUrl(`/api/esp32/history/${deviceId}?limit=${limit}`));
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return await res.json();
   } catch (err) {
@@ -49,7 +50,7 @@ export async function fetchEsp32MonthlyPower(
   deviceId: string = 'ESP32-HARSH-001'
 ): Promise<ESP32MonthlyPowerSummary | null> {
   try {
-    const res = await fetch(`/api/esp32/monthly-power/${deviceId}`);
+    const res = await fetch(apiUrl(`/api/esp32/monthly-power/${deviceId}`));
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return await res.json();
   } catch (err) {
@@ -62,7 +63,7 @@ export async function fetchEsp32TankConfig(
   deviceId: string = 'ESP32-HARSH-001'
 ) {
   try {
-    const res = await fetch(`/api/esp32/tank-config/${deviceId}`);
+    const res = await fetch(apiUrl(`/api/esp32/tank-config/${deviceId}`));
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return await res.json();
   } catch (err) {
@@ -81,7 +82,7 @@ export async function updateEsp32TankConfig(params: {
   pressureUnit?: 'bar' | 'PSI';
 }) {
   try {
-    const res = await fetch('/api/esp32/tank-config', {
+    const res = await fetch(apiUrl('/api/esp32/tank-config'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(params),
@@ -96,7 +97,7 @@ export async function updateEsp32TankConfig(params: {
 
 export async function sendTestEsp32Reading(payload: Partial<ESP32SensorReading>) {
   try {
-    const res = await fetch('/api/esp32/test-reading', {
+    const res = await fetch(apiUrl('/api/esp32/test-reading'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
@@ -111,7 +112,7 @@ export async function sendTestEsp32Reading(payload: Partial<ESP32SensorReading>)
 
 export async function fetchLivePackets() {
   try {
-    const res = await fetch('/api/esp32/live-packets');
+    const res = await fetch(apiUrl('/api/esp32/live-packets'));
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return await res.json();
   } catch (err) {
@@ -122,7 +123,7 @@ export async function fetchLivePackets() {
 
 export async function toggleTelemetrySimulation(enabled: boolean, intervalMs: number = 2500) {
   try {
-    const res = await fetch('/api/esp32/simulate-feed', {
+    const res = await fetch(apiUrl('/api/esp32/simulate-feed'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ enabled, intervalMs }),

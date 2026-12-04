@@ -1,4 +1,6 @@
 import React, { useState, useMemo } from 'react';
+import { isNativeApp } from '../../platform/native';
+import { shareElementAsPdf } from '../../platform/pdfExports';
 import { PaymentInvoice, UserRole, SecurityAlert } from '../../types';
 import {
   CreditCard,
@@ -466,6 +468,18 @@ export const PaymentsModule: React.FC<PaymentsModuleProps> = ({
 
   // Printable statement handler
   const handlePrintStatement = () => {
+    if (isNativeApp()) {
+      void shareElementAsPdf('printable-statement-sheet', 'nexus_resident_statement.pdf');
+      return;
+    }
+    window.print();
+  };
+
+  const handlePrintReceipt = () => {
+    if (isNativeApp()) {
+      void shareElementAsPdf('gst-receipt-card', `nexus_receipt_${viewingReceiptInvoice?.invoiceNumber || 'invoice'}.pdf`);
+      return;
+    }
     window.print();
   };
 
@@ -1327,7 +1341,7 @@ export const PaymentsModule: React.FC<PaymentsModuleProps> = ({
       {/* GST TAX RECEIPT MODAL */}
       {viewingReceiptInvoice && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in">
-          <div className="bg-[#0f172a] border border-slate-700 rounded-2xl max-w-lg w-full p-6 space-y-4 text-slate-200 shadow-2xl relative">
+          <div id="gst-receipt-card" className="bg-[#0f172a] border border-slate-700 rounded-2xl max-w-lg w-full p-6 space-y-4 text-slate-200 shadow-2xl relative">
             <button
               onClick={() => setViewingReceiptInvoice(null)}
               className="absolute top-4 right-4 text-slate-400 hover:text-white p-1"
@@ -1398,7 +1412,7 @@ export const PaymentsModule: React.FC<PaymentsModuleProps> = ({
                 <span>Paid via {viewingReceiptInvoice.paymentMethod || 'UPI'} • Verified</span>
               </div>
               <button
-                onClick={() => window.print()}
+                onClick={handlePrintReceipt}
                 className="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-lg text-xs flex items-center gap-1.5 transition"
               >
                 <Download className="w-3.5 h-3.5" />

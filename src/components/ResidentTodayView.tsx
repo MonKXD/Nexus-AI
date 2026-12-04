@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { apiUrl } from '../platform/apiBase';
 import {
   Building,
   Flat,
@@ -183,7 +184,7 @@ export const ResidentTodayView: React.FC<ResidentTodayViewProps> = ({
     // Real-Time Server-Sent Events (SSE) Stream
     let eventSource: EventSource | null = null;
     try {
-      eventSource = new EventSource('/api/esp32/stream');
+      eventSource = new EventSource(apiUrl('/api/esp32/stream'));
       eventSource.onopen = () => {
         setSseConnected(true);
       };

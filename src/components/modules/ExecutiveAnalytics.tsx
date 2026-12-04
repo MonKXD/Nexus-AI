@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { savePdfDocument } from '../../platform/pdfExports';
 import {
   BarChart3,
   TrendingUp,
@@ -71,7 +72,7 @@ export const ExecutiveAnalytics: React.FC<ExecutiveAnalyticsProps> = () => {
         headStyles: { fillColor: [15, 23, 42], textColor: 255 },
       });
       
-      doc.save('nexus_ai_efficiency_report.pdf');
+      await savePdfDocument(doc, 'nexus_ai_efficiency_report.pdf');
     } catch (e) {
       console.error('Failed to generate PDF:', e);
     }

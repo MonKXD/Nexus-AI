@@ -1,3 +1,5 @@
+import { apiUrl } from '../platform/apiBase';
+
 export interface AIModelOption {
   id: string;
   name: string;
@@ -28,7 +30,7 @@ export async function sendAIChatMessage(
   modelId?: string
 ) {
   try {
-    const res = await fetch('/api/ai/chat', {
+    const res = await fetch(apiUrl('/api/ai/chat'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ prompt, userRole, appContext, provider, modelId }),
@@ -43,7 +45,7 @@ export async function sendAIChatMessage(
 
 export async function fetchAIModelProviders(): Promise<AIModelsResponse | null> {
   try {
-    const res = await fetch('/api/ai/models');
+    const res = await fetch(apiUrl('/api/ai/models'));
     if (!res.ok) throw new Error(`Server returned ${res.status}`);
     return await res.json();
   } catch (err) {
@@ -57,7 +59,7 @@ export async function fetchAIPrediction(
   modelId?: string
 ) {
   try {
-    const res = await fetch('/api/ai/predict', {
+    const res = await fetch(apiUrl('/api/ai/predict'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ utilityType, provider, modelId }),
@@ -73,7 +75,7 @@ export async function fetchAIPrediction(
 
 export async function fetchHardwareState() {
   try {
-    const res = await fetch('/api/hardware/state');
+    const res = await fetch(apiUrl('/api/hardware/state'));
     if (!res.ok) throw new Error('Failed to fetch hardware state');
     return await res.json();
   } catch (err) {
@@ -83,7 +85,7 @@ export async function fetchHardwareState() {
 
 export async function controlGate(action: 'OPEN' | 'CLOSE') {
   try {
-    const res = await fetch('/api/hardware/gate-control', {
+    const res = await fetch(apiUrl('/api/hardware/gate-control'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action }),
@@ -96,7 +98,7 @@ export async function controlGate(action: 'OPEN' | 'CLOSE') {
 
 export async function controlPump(action: 'START' | 'STOP') {
   try {
-    const res = await fetch('/api/hardware/pump-control', {
+    const res = await fetch(apiUrl('/api/hardware/pump-control'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action }),
@@ -109,7 +111,7 @@ export async function controlPump(action: 'START' | 'STOP') {
 
 export async function sendTelemetryUpdate(controller: string, readings: Record<string, any>) {
   try {
-    const res = await fetch('/api/hardware/telemetry', {
+    const res = await fetch(apiUrl('/api/hardware/telemetry'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ controller, readings }),
@@ -135,7 +137,7 @@ export interface CameraRelayPayload {
 
 export async function sendCameraFrame(payload: CameraRelayPayload) {
   try {
-    const res = await fetch('/api/camera/frame', {
+    const res = await fetch(apiUrl('/api/camera/frame'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
@@ -148,7 +150,7 @@ export async function sendCameraFrame(payload: CameraRelayPayload) {
 
 export async function fetchCameraStreams() {
   try {
-    const res = await fetch('/api/camera/streams');
+    const res = await fetch(apiUrl('/api/camera/streams'));
     if (!res.ok) throw new Error('Failed to fetch camera streams');
     return await res.json();
   } catch (err) {
@@ -158,7 +160,7 @@ export async function fetchCameraStreams() {
 
 export async function fetchSingleCameraStream(camId: string) {
   try {
-    const res = await fetch(`/api/camera/stream/${encodeURIComponent(camId)}`);
+    const res = await fetch(apiUrl(`/api/camera/stream/${encodeURIComponent(camId)}`));
     if (!res.ok) throw new Error('Failed to fetch camera stream');
     return await res.json();
   } catch (err) {
@@ -168,7 +170,7 @@ export async function fetchSingleCameraStream(camId: string) {
 
 export async function verifyCameraPairPin(pairPin: string) {
   try {
-    const res = await fetch('/api/camera/pair-verify', {
+    const res = await fetch(apiUrl('/api/camera/pair-verify'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ pairPin }),
@@ -181,7 +183,7 @@ export async function verifyCameraPairPin(pairPin: string) {
 
 export async function updateCameraRelayStatus(cameraId: string, status: 'ONLINE' | 'OFFLINE' | 'WAITING_DEVICE') {
   try {
-    const res = await fetch('/api/camera/status', {
+    const res = await fetch(apiUrl('/api/camera/status'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ cameraId, status }),

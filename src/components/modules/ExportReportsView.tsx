@@ -1,10 +1,24 @@
 import React from 'react';
 import { FileText, Download, CheckCircle2, Shield } from 'lucide-react';
+import { apiUrl } from '../../platform/apiBase';
+import { isNativeApp, saveAndShareFile, textToBase64 } from '../../platform/native';
 
 export const ExportReportsView: React.FC = () => {
-  const handleExport = (type: string) => {
+  const handleExport = async (type: string) => {
+    // Mobile app: WebViews cannot download files, so fetch the CSV and open the Share/Save sheet.
+    if (isNativeApp()) {
+      try {
+        const res = await fetch(apiUrl(`/api/reports/export?type=${type}`));
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        await saveAndShareFile(`nexus_${type}_report.csv`, textToBase64(await res.text()));
+      } catch (e) {
+        console.error('CSV export failed:', e);
+        alert('Could not export the report. Check your internet connection.');
+      }
+      return;
+    }
     const link = document.createElement('a');
-    link.href = `/api/reports/export?type=${type}`;
+    link.href = apiUrl(`/api/reports/export?type=${type}`);
     link.setAttribute('download', `nexus_${type}_report.csv`);
     document.body.appendChild(link);
     link.click();

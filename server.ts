@@ -482,12 +482,32 @@ async function generateGeminiWithRetry(params: {
 
 async function startServer() {
   const app = express();
-  const PORT = 3000;
+  const PORT = Number(process.env.PORT) || 3000;
 
   // Support high-resolution camera snapshots, WebRTC base64 frames and large telemetry payloads
   app.use(express.json({ limit: '25mb' }));
   app.use(express.urlencoded({ extended: true, limit: '25mb' }));
   app.use(express.text({ type: ['text/plain', 'text/*', 'application/octet-stream'], limit: '25mb' }));
+
+  // CORS for the Android / desktop app shells, which call this server from another origin.
+  // Same-origin web use is unaffected. Add more origins with CORS_ORIGINS="https://a.com,https://b.com".
+  const allowedOrigins = new Set([
+    'https://localhost',
+    'http://localhost',
+    'capacitor://localhost',
+    ...(process.env.CORS_ORIGINS || '').split(',').map((o) => o.trim()).filter(Boolean),
+  ]);
+  app.use('/api', (req, res, next) => {
+    const origin = req.headers.origin as string | undefined;
+    if (origin && allowedOrigins.has(origin)) {
+      res.header('Access-Control-Allow-Origin', origin);
+      res.header('Vary', 'Origin');
+      res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, OPTIONS');
+      res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, x-api-key, x-device-id, Authorization');
+      if (req.method === 'OPTIONS') return res.sendStatus(204);
+    }
+    next();
+  });
 
   // -------------------------------------------------------------------
   // REST API ROUTES

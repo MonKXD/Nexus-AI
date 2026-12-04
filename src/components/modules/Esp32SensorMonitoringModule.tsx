@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { apiUrl } from '../../platform/apiBase';
 import {
   Zap,
   Droplets,
@@ -169,7 +170,7 @@ export const Esp32SensorMonitoringModule: React.FC<Esp32SensorMonitoringModulePr
     // Real-Time SSE Stream
     let eventSource: EventSource | null = null;
     try {
-      eventSource = new EventSource('/api/esp32/stream');
+      eventSource = new EventSource(apiUrl('/api/esp32/stream'));
       eventSource.onopen = () => setSseActive(true);
       eventSource.onmessage = (event) => {
         try {

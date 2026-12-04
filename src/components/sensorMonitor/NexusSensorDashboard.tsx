@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useRef, useCallback, useMemo } from 'react';
+import { apiUrl } from '../../platform/apiBase';
 import { ref, onValue, off } from 'firebase/database';
 import { rtdb, sensorRtdb, ESP32_DEVICE_PATH, SENSOR_RTDB_URL } from '../../lib/firebase';
 import {
@@ -127,7 +128,7 @@ export const NexusSensorDashboard: React.FC<NexusSensorDashboardProps> = () => {
 
     // Secondary fallback via local server proxy
     try {
-      const proxyRes = await fetch('/api/sensor/rtdb');
+      const proxyRes = await fetch(apiUrl('/api/sensor/rtdb'));
       if (proxyRes.ok) {
         const body = await proxyRes.json();
         if (body?.success && body?.data) {
