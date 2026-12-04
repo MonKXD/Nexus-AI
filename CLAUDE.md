@@ -17,6 +17,10 @@ features, offline with core features.
    service, and removing anything.
 3. **If anything is unclear, ask. Do not assume.**
 
+## Scope decision
+
+**iOS is SKIPPED (owner decision).** Targets are Android, Windows, macOS and the browser only. Do not add an iOS project or iOS-specific work unless the owner asks again.
+
 ## Hard requirements
 
 - Never put API keys or secrets in the app bundle. AI calls go through a secure backend.

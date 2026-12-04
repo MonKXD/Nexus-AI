@@ -9,7 +9,7 @@ One codebase (React + Vite). Original design is untouched — see `CLAUDE.md` fo
 | Android | Debug APK built: `releases/nexus-ai-debug.apk` (see TESTING.md — not yet tested on a phone) |
 | Browser app (PWA) | Installable from Chrome/Edge ("Install" icon in address bar), reopens offline |
 | Windows / macOS | Electron app built by GitHub Actions: download from the **Actions** tab (see below) |
-| iPhone | Postponed (needs a Mac) |
+| iPhone | Skipped (not planned) |
 
 ## Install the Android app on your phone (easy way)
 1. On the phone: **Settings → Security (or Apps) → allow "Install unknown apps"** for the app you use to open the file (Chrome, Files, Drive…).

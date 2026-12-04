@@ -10,7 +10,7 @@ Everything below is a proposal. Per Rule 2, nothing marked "NEEDS APPROVAL" is d
 | Q | Decision |
 |---|---|
 | 1 Laptop | Both Windows and macOS -> Electron installers for both (built via GitHub Actions). |
-| 2 Apple | No Mac -> **iOS postponed** (Phase 5 stays last; revisit when a Mac / cloud Mac + Apple account exists). |
+| 2 Apple | No Mac -> iOS postponed; **now SKIPPED by owner decision (Phase 5 cancelled).** Revisit only if the owner asks. |
 | 3, 22 Android | APK shared directly, **debug-signed** (testing only; not for Play Store). |
 | 4 Test phones | Android 13+ and Android 12 or older. No iPhone for now. |
 | 5 Backend host | Owner: "you choose". **My recommendation: Google Cloud Run** (same place AI Studio runs it, keeps Express/SSE as-is, secrets in Secret Manager). Needs a billing account - to confirm. |
@@ -129,7 +129,7 @@ Alternatives considered: React Native / Flutter (would require rewriting every s
 | 2 | Android | Capacitor project, debug+release APK, permissions (camera, local network, notifications), native Google sign-in, PDF save/share | needs Android SDK (not installed here — will check if the sandbox can download it; else CI) |
 | 3 | Offline + sync | Firestore offline cache, PWA/service worker, bundle fonts/images if approved, queue-and-sync, "Needs internet" badges | |
 | 4 | Laptop | Electron Windows (.exe) + macOS (.dmg), PWA in browser | macOS build via CI |
-| 5 | iOS | Capacitor iOS project, push via APNs, App Store/TestFlight steps | requires Mac + Apple developer account |
+| 5 | ~~iOS~~ | **SKIPPED by owner** - no iOS project, APNs or App Store work will be done | - |
 | 6 | Live-sensor modes | Local / Firebase / Demo selector + states (§8); firmware | only after hardware confirmed |
 | 7 | Docs & tests | README.md, TESTING.md | each phase also updates them |
 
